@@ -1,0 +1,156 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1d2433;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --primary: #0f766e;
+  --primary-2: #115e59;
+  --late: #dc2626;
+  --soon: #d97706;
+  --ok: #16a34a;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Tajawal', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+[hidden] { display: none !important; }
+h1, h2, h3 { margin: 0 0 .6rem; }
+h2 { font-size: 1.15rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+
+/* ---------- عناصر ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+}
+label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .8rem; }
+input, select, textarea {
+  width: 100%;
+  margin-top: .3rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: .55rem 1.1rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:disabled { opacity: .5; cursor: wait; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-2); }
+.btn.approve { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: .35rem .8rem; font-size: .85rem; }
+.btn.full { width: 100%; }
+.link { background: none; border: none; color: var(--primary); cursor: pointer; font: inherit; margin-top: .8rem; }
+.danger-txt { color: var(--late); }
+
+/* ---------- الدخول ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.login-card { width: 100%; max-width: 380px; text-align: center; }
+.login-card label { text-align: right; }
+
+/* ---------- الهيكل ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .8rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--line);
+}
+.topbar h1 { font-size: 1.2rem; margin: 0; color: var(--primary); }
+.topbar-left { display: flex; gap: .8rem; align-items: center; }
+.container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+
+/* ---------- الإحصائيات ---------- */
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; margin-bottom: 1.2rem; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: .8rem; text-align: center;
+}
+.stat b { display: block; font-size: 1.6rem; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.st-submitted b { color: #7c3aed; }
+.st-approved b { color: var(--ok); }
+.st-late { border-color: #fecaca; background: #fef2f2; }
+.st-late b { color: var(--late); }
+
+/* ---------- الأعضاء ---------- */
+.members { list-style: none; padding: 0; margin: 0 0 1rem; }
+.members li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.member-top { display: flex; justify-content: space-between; gap: .5rem; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; margin-top: .4rem; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--ok); }
+.late-txt { color: var(--late); font-weight: 500; }
+.add-member summary { cursor: pointer; color: var(--primary); font-weight: 500; margin-bottom: .8rem; }
+
+/* ---------- المهام ---------- */
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.toolbar h2 { margin: 0; }
+.filters { display: flex; gap: .5rem; }
+.filters select { margin: 0; width: auto; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .9rem; }
+.empty { color: var(--muted); text-align: center; padding: 2rem; grid-column: 1 / -1; }
+
+.task {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem; border-right: 4px solid var(--line);
+}
+.task.is-late { border-right-color: var(--late); background: #fffafa; }
+.task-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; }
+.task h3 { font-size: 1.05rem; margin: 0; }
+.desc { margin: .5rem 0; color: #374151; white-space: pre-wrap; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+.due { font-weight: 500; color: var(--text); }
+.due.late { color: var(--late); }
+.due.soon { color: var(--soon); }
+
+.badge { font-size: .75rem; padding: .15rem .6rem; border-radius: 99px; white-space: nowrap; font-weight: 500; }
+.s-todo { background: #f3f4f6; color: #4b5563; }
+.s-progress { background: #dbeafe; color: #1d4ed8; }
+.s-submitted { background: #ede9fe; color: #6d28d9; }
+.s-returned { background: #ffedd5; color: #c2410c; }
+.s-approved { background: #dcfce7; color: #15803d; }
+
+.note { margin-top: .6rem; padding: .5rem .7rem; background: #f9fafb; border-radius: 8px; font-size: .88rem; word-break: break-word; }
+.note-warn { background: #fff7ed; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.submit-box { width: 100%; }
+.submit-box textarea { margin: 0 0 .5rem; }
+.btn-row { display: flex; gap: .5rem; }
+
+/* ---------- تنبيه وتحميل ---------- */
+.toast {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+  background: #111827; color: #fff; padding: .7rem 1.2rem; border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2); z-index: 10; max-width: 90vw;
+}
+.toast.error { background: var(--late); }
+.loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+/* ---------- الجوال ---------- */
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .row { grid-template-columns: 1fr; }
+  .tasks { grid-template-columns: 1fr; }
+}

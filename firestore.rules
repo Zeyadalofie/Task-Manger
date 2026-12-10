@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function isLeader() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'leader';
+    }
+
+    // ===== الأعضاء =====
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      // القائد يضيف أعضاء، أو القائد يسجل نفسه أول مرة (غيّر الإيميل تحت لإيميلك)
+      allow create: if (isLeader() && request.resource.data.role == 'member')
+        || (signedIn()
+            && request.auth.uid == uid
+            && request.auth.token.email == 'your-email@example.com'
+            && request.resource.data.role == 'leader');
+
+      allow update, delete: if isLeader();
+    }
+
+    // ===== المهام =====
+    match /tasks/{taskId} {
+      // القائد يشوف الكل، والعضو يشوف مهامه بس
+      allow read: if isLeader()
+        || (signedIn() && resource.data.assigneeUid == request.auth.uid);
+
+      allow create, delete: if isLeader();
+
+      // العضو يغيّر حالة مهمته وملاحظة التسليم فقط، وما يقدر يعتمد نفسه
+      allow update: if isLeader()
+        || (signedIn()
+            && resource.data.assigneeUid == request.auth.uid
+            && resource.data.status != 'approved'
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'submissionNote', 'updatedAt', 'submittedAt'])
+            && request.resource.data.status in ['in_progress', 'submitted']);
+    }
+  }
+}

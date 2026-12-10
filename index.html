@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدير المهام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== تسجيل الدخول ===== -->
+  <section id="login-view" class="login-wrap" hidden>
+    <form id="login-form" class="card login-card">
+      <h1 class="team-name">مدير المهام</h1>
+      <p class="muted">سجّل دخولك بالإيميل وكلمة المرور اللي أعطاك إياها القائد</p>
+      <label>الإيميل
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>كلمة المرور
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+      <button type="submit" class="btn primary full">دخول</button>
+      <button type="button" id="reset-btn" class="link">نسيت كلمة المرور / أبي أغيّرها</button>
+    </form>
+  </section>
+
+  <!-- ===== التطبيق ===== -->
+  <section id="app-view" hidden>
+    <header class="topbar">
+      <h1 class="team-name"></h1>
+      <div class="topbar-left">
+        <span id="who" class="muted"></span>
+        <button id="logout-btn" class="btn ghost small">خروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ===== واجهة القائد ===== -->
+      <div id="leader-view" hidden>
+        <div id="stats" class="stats"></div>
+
+        <div class="grid-2">
+          <form id="task-form" class="card">
+            <h2>مهمة جديدة</h2>
+            <label>العنوان
+              <input name="title" required maxlength="120" />
+            </label>
+            <label>التفاصيل
+              <textarea name="description" rows="3" maxlength="2000"></textarea>
+            </label>
+            <div class="row">
+              <label>المسؤول
+                <select name="assignee" id="assignee-select" required></select>
+              </label>
+              <label>موعد التسليم
+                <input type="datetime-local" name="due" required />
+              </label>
+            </div>
+            <button type="submit" class="btn primary">إضافة المهمة</button>
+          </form>
+
+          <div class="card">
+            <h2>الفريق</h2>
+            <ul id="members-list" class="members"></ul>
+            <details class="add-member">
+              <summary>+ إضافة عضو</summary>
+              <form id="member-form">
+                <label>الاسم <input name="m_name" required maxlength="60" /></label>
+                <label>الإيميل <input type="email" name="m_email" required /></label>
+                <label>كلمة مرور مؤقتة (6 أحرف على الأقل)
+                  <input type="text" name="m_password" required minlength="6" autocomplete="off" />
+                </label>
+                <button type="submit" class="btn primary small">إنشاء الحساب</button>
+              </form>
+            </details>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <h2>كل المهام</h2>
+          <div class="filters">
+            <select id="filter-member"></select>
+            <select id="filter-status"></select>
+          </div>
+        </div>
+        <div id="leader-tasks" class="tasks"></div>
+      </div>
+
+      <!-- ===== واجهة العضو ===== -->
+      <div id="member-view" hidden>
+        <div id="member-stats" class="stats"></div>
+        <h2>مهامي</h2>
+        <div id="member-tasks" class="tasks"></div>
+      </div>
+
+    </main>
+  </section>
+
+  <div id="loading" class="loading">جاري التحميل…</div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
