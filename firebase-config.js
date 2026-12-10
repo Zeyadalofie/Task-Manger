@@ -1,7 +1,4 @@
-// انسخ إعدادات مشروعك من Firebase Console → Project settings → Your apps → Web app
-// ملاحظة: هذي القيم عادي تكون ظاهرة في الموقع، الحماية الفعلية في firestore.rules
-// Import the functions you need from the SDKs you need
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyBuIhmJ9H6nxpOk7oFcmD0e-rbZHw604xk",
   authDomain: "task-maneger-24a10.firebaseapp.com",
   projectId: "task-maneger-24a10",
@@ -11,9 +8,6 @@ const firebaseConfig = {
   measurementId: "G-6T0C2FYEQW"
 };
 
+export const LEADER_EMAIL = "zeyad3537@gmail.com";
 
-// إيميل القائد (أنت) — لازم يطابق الإيميل المكتوب في firestore.rules
-export const LEADER_EMAIL = "Zeyad3537@gmail.com";
-
-// اسم الفريق يظهر في أعلى الصفحة
 export const TEAM_NAME = "CapStone Team";
