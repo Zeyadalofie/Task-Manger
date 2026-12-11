@@ -10,4 +10,7 @@ export const firebaseConfig = {
 
 export const LEADER_EMAIL = "zeyad3537@gmail.com";
 
+// اسمك كما يظهر للفريق
+export const LEADER_NAME = "Zeyad";
+
 export const TEAM_NAME = "CapStone Team";

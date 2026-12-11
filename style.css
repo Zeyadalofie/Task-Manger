@@ -82,7 +82,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
 .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
 
 /* ---------- الإحصائيات ---------- */
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; margin-bottom: 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: .7rem; margin-bottom: 1.2rem; }
 .stat {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   padding: .8rem; text-align: center;
@@ -93,10 +93,21 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
 .st-approved b { color: var(--ok); }
 .st-late { border-color: #fecaca; background: #fef2f2; }
 .st-late b { color: var(--late); }
+.st-warn { border-color: #fed7aa; background: #fff7ed; }
+.st-warn b { color: var(--soon); }
 
 /* ---------- الأعضاء ---------- */
-.members { list-style: none; padding: 0; margin: 0 0 1rem; }
-.members li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.team-card { margin-bottom: 1.5rem; }
+.members {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .7rem;
+}
+.members li { padding: .8rem; border: 1px solid var(--line); border-radius: 10px; }
+.members li.is-me { border-color: var(--primary); background: #f0fdfa; }
+.member-stats { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .4rem; color: var(--muted); }
+.task.is-mine { box-shadow: 0 0 0 2px #99f6e4; }
+.me-tag { color: var(--primary); font-weight: 500; }
+.due.ok { color: var(--ok); }
 .member-top { display: flex; justify-content: space-between; gap: .5rem; }
 .bar { height: 6px; background: var(--line); border-radius: 99px; margin-top: .4rem; overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--ok); }
@@ -108,7 +119,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
 .toolbar h2 { margin: 0; }
 .filters { display: flex; gap: .5rem; }
 .filters select { margin: 0; width: auto; }
-.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .9rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .9rem; align-items: start; }
 .empty { color: var(--muted); text-align: center; padding: 2rem; grid-column: 1 / -1; }
 
 .task {

@@ -4,9 +4,14 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
 
-    function isLeader() {
+    // أي شخص مسجل في الفريق (له ملف في users)
+    function isTeam() {
       return signedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isLeader() {
+      return isTeam()
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'leader';
     }
 
@@ -14,11 +19,11 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if signedIn();
 
-      // القائد يضيف أعضاء، أو القائد يسجل نفسه أول مرة (غيّر الإيميل تحت لإيميلك)
+      // القائد يضيف أعضاء، أو القائد يسجل نفسه أول مرة
       allow create: if (isLeader() && request.resource.data.role == 'member')
         || (signedIn()
             && request.auth.uid == uid
-            && request.auth.token.email == 'your-email@example.com'
+            && request.auth.token.email.lower() == 'zeyad3537@gmail.com'
             && request.resource.data.role == 'leader');
 
       allow update, delete: if isLeader();
@@ -26,15 +31,15 @@ service cloud.firestore {
 
     // ===== المهام =====
     match /tasks/{taskId} {
-      // القائد يشوف الكل، والعضو يشوف مهامه بس
-      allow read: if isLeader()
-        || (signedIn() && resource.data.assigneeUid == request.auth.uid);
+      // كل الفريق يشوف كل المهام
+      allow read: if isTeam();
 
+      // القائد فقط ينشئ ويحذف
       allow create, delete: if isLeader();
 
       // العضو يغيّر حالة مهمته وملاحظة التسليم فقط، وما يقدر يعتمد نفسه
       allow update: if isLeader()
-        || (signedIn()
+        || (isTeam()
             && resource.data.assigneeUid == request.auth.uid
             && resource.data.status != 'approved'
             && request.resource.data.diff(resource.data).affectedKeys()

@@ -38,63 +38,56 @@
 
     <main class="container">
 
-      <!-- ===== واجهة القائد ===== -->
-      <div id="leader-view" hidden>
-        <div id="stats" class="stats"></div>
+      <!-- أدوات القائد فقط -->
+      <div id="leader-panel" class="grid-2" hidden>
+        <form id="task-form" class="card">
+          <h2>مهمة جديدة</h2>
+          <label>العنوان
+            <input name="title" required maxlength="120" />
+          </label>
+          <label>التفاصيل
+            <textarea name="description" rows="3" maxlength="2000"></textarea>
+          </label>
+          <div class="row">
+            <label>المسؤول
+              <select name="assignee" id="assignee-select" required></select>
+            </label>
+            <label>موعد التسليم
+              <input type="datetime-local" name="due" required />
+            </label>
+          </div>
+          <button type="submit" class="btn primary">إضافة المهمة</button>
+        </form>
 
-        <div class="grid-2">
-          <form id="task-form" class="card">
-            <h2>مهمة جديدة</h2>
-            <label>العنوان
-              <input name="title" required maxlength="120" />
+        <div class="card">
+          <h2>إضافة عضو</h2>
+          <form id="member-form">
+            <label>الاسم <input name="m_name" required maxlength="60" /></label>
+            <label>الإيميل <input type="email" name="m_email" required /></label>
+            <label>كلمة مرور مؤقتة (6 أحرف على الأقل)
+              <input type="text" name="m_password" required minlength="6" autocomplete="off" />
             </label>
-            <label>التفاصيل
-              <textarea name="description" rows="3" maxlength="2000"></textarea>
-            </label>
-            <div class="row">
-              <label>المسؤول
-                <select name="assignee" id="assignee-select" required></select>
-              </label>
-              <label>موعد التسليم
-                <input type="datetime-local" name="due" required />
-              </label>
-            </div>
-            <button type="submit" class="btn primary">إضافة المهمة</button>
+            <button type="submit" class="btn primary small">إنشاء الحساب</button>
           </form>
-
-          <div class="card">
-            <h2>الفريق</h2>
-            <ul id="members-list" class="members"></ul>
-            <details class="add-member">
-              <summary>+ إضافة عضو</summary>
-              <form id="member-form">
-                <label>الاسم <input name="m_name" required maxlength="60" /></label>
-                <label>الإيميل <input type="email" name="m_email" required /></label>
-                <label>كلمة مرور مؤقتة (6 أحرف على الأقل)
-                  <input type="text" name="m_password" required minlength="6" autocomplete="off" />
-                </label>
-                <button type="submit" class="btn primary small">إنشاء الحساب</button>
-              </form>
-            </details>
-          </div>
         </div>
-
-        <div class="toolbar">
-          <h2>كل المهام</h2>
-          <div class="filters">
-            <select id="filter-member"></select>
-            <select id="filter-status"></select>
-          </div>
-        </div>
-        <div id="leader-tasks" class="tasks"></div>
       </div>
 
-      <!-- ===== واجهة العضو ===== -->
-      <div id="member-view" hidden>
-        <div id="member-stats" class="stats"></div>
-        <h2>مهامي</h2>
-        <div id="member-tasks" class="tasks"></div>
+      <!-- للكل -->
+      <div id="stats" class="stats"></div>
+
+      <div class="card team-card">
+        <h2>إنجاز الفريق</h2>
+        <ul id="members-list" class="members"></ul>
       </div>
+
+      <div class="toolbar">
+        <h2>المهام</h2>
+        <div class="filters">
+          <select id="filter-member"></select>
+          <select id="filter-status"></select>
+        </div>
+      </div>
+      <div id="tasks" class="tasks"></div>
 
     </main>
   </section>
