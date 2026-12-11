@@ -108,6 +108,27 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
 .task.is-mine { box-shadow: 0 0 0 2px #99f6e4; }
 .me-tag { color: var(--primary); font-weight: 500; }
 .due.ok { color: var(--ok); }
+
+/* ---------- التدقيق ---------- */
+.review-banner {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: #f5f3ff; border: 1px solid #c4b5fd; color: #4c1d95;
+  border-radius: var(--radius); padding: .8rem 1rem; margin-bottom: 1rem;
+}
+.task.needs-review { border-right-color: #7c3aed; }
+.review-box { width: 100%; background: #faf8ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: .7rem; }
+.review-title { margin: 0 0 .5rem; font-weight: 700; color: #5b21b6; }
+.review-box textarea { margin: 0 0 .5rem; }
+.review-box .row { gap: .5rem; grid-template-columns: 1fr; }
+.review-box label { margin-bottom: .5rem; }
+label.small { font-size: .8rem; }
+label.check { display: flex; align-items: center; gap: .5rem; font-weight: 400; }
+label.check input { width: auto; margin: 0; }
+.tags { display: flex; align-items: center; gap: .4rem; }
+.pill { font-size: .72rem; padding: .05rem .5rem; border-radius: 99px; font-weight: 500; }
+.pill-rev { background: #ede9fe; color: #6d28d9; }
+.note-info { background: #eff6ff; color: #1e40af; }
+.members .link { margin-top: .4rem; padding: 0; font-size: .8rem; }
 .member-top { display: flex; justify-content: space-between; gap: .5rem; }
 .bar { height: 6px; background: var(--line); border-radius: 99px; margin-top: .4rem; overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--ok); }

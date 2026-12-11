@@ -67,12 +67,14 @@
             <label>كلمة مرور مؤقتة (6 أحرف على الأقل)
               <input type="text" name="m_password" required minlength="6" autocomplete="off" />
             </label>
+            <label class="check"><input type="checkbox" name="m_reviewer" /> يعطى صلاحية التدقيق</label>
             <button type="submit" class="btn primary small">إنشاء الحساب</button>
           </form>
         </div>
       </div>
 
       <!-- للكل -->
+      <div id="review-banner" class="review-banner" hidden></div>
       <div id="stats" class="stats"></div>
 
       <div class="card team-card">

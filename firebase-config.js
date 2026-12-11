@@ -14,3 +14,14 @@ export const LEADER_EMAIL = "zeyad3537@gmail.com";
 export const LEADER_NAME = "Zeyad";
 
 export const TEAM_NAME = "CapStone Team";
+
+// إشعارات الإيميل للمدققين عن طريق EmailJS (مجاني: 200 إيميل بالشهر)
+// اتركها فاضية إذا ما تبي إيميلات، والموقع يشتغل عادي
+export const EMAILJS = {
+  publicKey: "",
+  serviceId: "",
+  templateId: ""
+};
+
+// رابط موقعك، يظهر داخل الإيميل
+export const SITE_URL = "";

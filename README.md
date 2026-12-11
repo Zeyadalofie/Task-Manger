@@ -20,7 +20,13 @@
 3. **Authentication ← Users ← Add user**: أضف إيميلك وكلمة مرورك. هذا حسابك كقائد.
 4. **Firestore Database** ← Create database ← اختر **Production mode** ← اختر أقرب منطقة (مثلاً `me-central2`).
 5. **Firestore ← Rules**: الصق محتوى ملف `firestore.rules`، و**غيّر `your-email@example.com` لإيميلك**، بعدها اضغط **Publish**.
-6. **Project settings (⚙️) ← Your apps ← Web (`</>`)**: سجّل تطبيق، وانسخ قيم `firebaseConfig`.
+6. **انسخ إعدادات الموقع:**
+   - اضغط الترس ⚙️ جنب **Project Overview** في أعلى القائمة الجانبية ← **Project settings**.
+   - انزل لقسم **Your apps** واضغط أيقونة الويب **`</>`**.
+   - اكتب أي اسم للتطبيق، مثلاً `task-manager`. **لا تفعّل** خيار Firebase Hosting، لأن الاستضافة بتكون على GitHub.
+   - اضغط **Register app**، وبيطلع لك كود فيه `const firebaseConfig = { ... }`.
+   - انسخ **القيم اللي داخل الأقواس `{ }` بس**، وتجاهل سطور `import` و`initializeApp`.
+   - إذا سجلت التطبيق من قبل، تلقى نفس الكود في نفس المكان تحت **SDK setup and configuration ← Config**.
 
 ### 2. الملفات
 افتح `firebase-config.js` وعدّل فيه ثلاث أشياء:
@@ -52,3 +58,31 @@
 python -m http.server 8000
 ```
 بعدها افتح `http://localhost:8000`، و`localhost` مسموح افتراضياً في Firebase.
+
+---
+
+## مراحل المهمة والتدقيق
+لم تبدأ ← قيد العمل ← **تحت التدقيق** ← معتمدة
+- إذا طلع في المهمة غلط، يرجعها المدقق **مُرجعة للتعديل** مع ملاحظاته، لنفس الشخص (الافتراضي) أو لشخص ثاني، ويقدر يحدد لها موعد جديد.
+- **صلاحية التدقيق:** القائد يعطيها أو يسحبها من بطاقة كل شخص في قسم "إنجاز الفريق"، ويقدر يعطيها لنفسه بعد.
+- المدقق ما يقدر يدقق مهمته هو. القائد يقدر يدقق أي مهمة.
+
+## إشعارات الإيميل (EmailJS، مجاني 200 إيميل بالشهر)
+1. سجّل في https://www.emailjs.com
+2. **Email Services ← Add New Service ← Gmail**، واربطه بإيميلك. انسخ الـ **Service ID**.
+3. **Email Templates ← Create New Template**:
+   - **To Email:** `{{to_email}}`
+   - **Subject:** `مهمة تحتاج تدقيق: {{task_title}}`
+   - **Content:**
+     ```
+     هلا {{to_name}}،
+     {{assignee_name}} سلّم مهمة "{{task_title}}" وتحتاج تدقيقك.
+     موعد التسليم كان: {{due_date}}
+     افتح الموقع: {{site_url}}
+     ```
+   - احفظ وانسخ الـ **Template ID**.
+4. **Account ← General**: انسخ الـ **Public Key**.
+5. حط القيم الثلاث في `EMAILJS` داخل `firebase-config.js`، وحط رابط موقعك في `SITE_URL`.
+6. إذا لقيت في إعدادات حسابك خيار لتحديد الدومينات المسموحة، أضف دومين موقعك فقط، عشان ما أحد يستخدم مفتاحك من مكان ثاني.
+
+الإيميل يوصل لكل شخص عنده صلاحية التدقيق، ما عدا اللي سلّم المهمة.

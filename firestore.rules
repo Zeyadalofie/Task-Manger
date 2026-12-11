@@ -4,16 +4,19 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
 
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
     // أي شخص مسجل في الفريق (له ملف في users)
     function isTeam() {
       return signedIn()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid));
     }
 
-    function isLeader() {
-      return isTeam()
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'leader';
-    }
+    function isLeader() { return isTeam() && me().role == 'leader'; }
+
+    function isReviewer() { return isTeam() && me().get('reviewer', false) == true; }
 
     // ===== الأعضاء =====
     match /users/{uid} {
@@ -26,6 +29,7 @@ service cloud.firestore {
             && request.auth.token.email.lower() == 'zeyad3537@gmail.com'
             && request.resource.data.role == 'leader');
 
+      // القائد فقط يعدّل (مثل إعطاء صلاحية التدقيق)
       allow update, delete: if isLeader();
     }
 
@@ -37,14 +41,24 @@ service cloud.firestore {
       // القائد فقط ينشئ ويحذف
       allow create, delete: if isLeader();
 
-      // العضو يغيّر حالة مهمته وملاحظة التسليم فقط، وما يقدر يعتمد نفسه
       allow update: if isLeader()
+
+        // صاحب المهمة: يبدأ أو يسلّم للتدقيق فقط
         || (isTeam()
             && resource.data.assigneeUid == request.auth.uid
-            && resource.data.status != 'approved'
+            && resource.data.status in ['todo', 'in_progress', 'returned']
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['status', 'submissionNote', 'updatedAt', 'submittedAt'])
-            && request.resource.data.status in ['in_progress', 'submitted']);
+            && request.resource.data.status in ['in_progress', 'submitted'])
+
+        // المدقق: يعتمد أو يرجع مهمة تحت التدقيق (مو مهمته هو)
+        || (isReviewer()
+            && resource.data.status == 'submitted'
+            && resource.data.assigneeUid != request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'reviewNote', 'reviewedBy', 'reviewedByName', 'reviewedAt',
+                           'updatedAt', 'assigneeUid', 'assigneeName', 'dueDate', 'previousAssigneeName'])
+            && request.resource.data.status in ['approved', 'returned']);
     }
   }
 }
